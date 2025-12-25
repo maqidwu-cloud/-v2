@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
+    <title>Cosmic Psychedelic Tree</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { margin: 0; padding: 0; background: #000; overflow: hidden; touch-action: none; }
+      #root { width: 100vw; height: 100vh; }
+      
+      /* Camera preview styling */
+      #gesture-video {
+        position: absolute;
+        /* Moved up slightly from previous 80px */
+        top: calc(env(safe-area-inset-top, 0px) + 30px);
+        right: calc(env(safe-area-inset-right, 0px) + 60px);
+        width: 180px;
+        height: 135px;
+        border-radius: 16px;
+        border: 2px solid rgba(255,255,255,0.3);
+        transform: scaleX(-1);
+        opacity: 0.95;
+        z-index: 45;
+        pointer-events: none;
+        background: #000;
+        object-fit: cover;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.9), 0 0 20px rgba(255,255,255,0.05);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      
+      @media (max-width: 640px) {
+        #gesture-video {
+          width: 120px;
+          height: 90px;
+          top: calc(env(safe-area-inset-top, 0px) + 20px);
+          right: calc(env(safe-area-inset-right, 0px) + 20px);
+          border-width: 1.5px;
+        }
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.1",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.1/",
+        "react/": "https://esm.sh/react@^19.2.1/",
+        "@react-three/fiber": "https://esm.sh/@react-three/fiber@^9.4.2",
+        "@react-three/drei": "https://esm.sh/@react-three/drei@^10.7.7",
+        "three": "https://esm.sh/three@^0.182.0",
+        "lucide-react": "https://esm.sh/lucide-react@^0.560.0",
+        "uuid": "https://esm.sh/uuid@^13.0.0",
+        "@react-three/postprocessing": "https://esm.sh/@react-three/postprocessing@^3.0.4",
+        "@mediapipe/tasks-vision": "https://esm.sh/@mediapipe/tasks-vision@0.10.14"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
